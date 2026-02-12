@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Forever 💕</title>
+
+<!-- Google Font -->
+<link href="https://fonts.googleapis.com/css2?family=Great+Vibes&display=swap" rel="stylesheet">
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    height: 100vh;
+    background: linear-gradient(to top, #ffc0cb, #ffe4ec);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    overflow: hidden;
+    font-family: 'Great Vibes', cursive;
+    text-align: center;
+}
+
+/* Floating Hearts */
+.heart {
+    position: absolute;
+    bottom: -20px;
+    color: rgba(255, 255, 255, 0.7);
+    font-size: 20px;
+    animation: floatUp 8s linear infinite;
+}
+
+@keyframes floatUp {
+    0% {
+        transform: translateY(0);
+        opacity: 1;
+    }
+    100% {
+        transform: translateY(-110vh);
+        opacity: 0;
+    }
+}
+
+/* Content Styling */
+.container {
+    position: relative;
+    z-index: 2;
+    padding: 20px;
+}
+
+h1 {
+    font-size: 2.5rem;
+    color: #fff;
+    margin-bottom: 30px;
+    text-shadow: 0 0 10px rgba(255, 182, 193, 0.8);
+}
+
+.button-group {
+    display: flex;
+    justify-content: center;
+    gap: 20px;
+}
+
+button {
+    padding: 12px 25px;
+    border-radius: 30px;
+    border: none;
+    font-size: 1.2rem;
+    cursor: pointer;
+    transition: 0.3s ease;
+}
+
+.yes-btn {
+    background: #ff6fa5;
+    color: white;
+}
+
+.no-btn {
+    background: white;
+    color: #ff6fa5;
+}
+
+button:hover {
+    transform: scale(1.1);
+}
+
+.fade {
+    animation: fadeIn 1s ease forwards;
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; }
+    to { opacity: 1; }
+}
+
+.glow {
+    font-size: 2.5rem;
+    color: #fff;
+    text-shadow: 
+        0 0 10px #ff69b4,
+        0 0 20px #ff1493,
+        0 0 30px #ff1493;
+}
+</style>
+</head>
+
+<body>
+
+<!-- Background Music -->
+<audio id="bgMusic" loop>
+  <source src="https://cdn.pixabay.com/download/audio/2022/03/15/audio_c8f0b46e9f.mp3?filename=romantic-love-ambient-110074.mp3" type="audio/mp3">
+</audio>
+
+<div class="container" id="content">
+    <h1>Will you be my forever?</h1>
+    <div class="button-group">
+        <button class="yes-btn" onclick="yesClicked()">💗 Yes</button>
+        <button class="no-btn" onclick="noClicked()">🤍 No</button>
+    </div>
+</div>
+
+<script>
+const music = document.getElementById("bgMusic");
+
+// Start music on first interaction
+document.body.addEventListener("click", function() {
+    music.play();
+}, { once: true });
+
+// Floating hearts generator
+function createHeart() {
+    const heart = document.createElement("div");
+    heart.classList.add("heart");
+    heart.innerHTML = "💗";
+    heart.style.left = Math.random() * 100 + "vw";
+    heart.style.fontSize = (15 + Math.random() * 25) + "px";
+    heart.style.animationDuration = (5 + Math.random() * 5) + "s";
+    document.body.appendChild(heart);
+
+    setTimeout(() => {
+        heart.remove();
+    }, 8000);
+}
+
+setInterval(createHeart, 500);
+
+// Button Actions
+function yesClicked() {
+    const content = document.getElementById("content");
+    content.innerHTML = `
+        <div class="fade">
+            <div class="glow">You are officially mine 💍💕</div>
+        </div>
+    `;
+}
+
+function noClicked() {
+    const content = document.getElementById("content");
+    content.innerHTML = `
+        <div class="fade">
+            <div class="glow">You have to be mine 😌❤️</div>
+        </div>
+    `;
+}
+</script>
+
+</body>
+</html>
